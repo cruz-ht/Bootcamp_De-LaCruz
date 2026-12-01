@@ -1,6 +1,5 @@
 package org.example;
 
-import javax.print.DocFlavor;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -10,7 +9,6 @@ public class IceCream implements OrderItem {
     private static final BigDecimal MEDIUM_PRICE = new BigDecimal("5.50");
     private static final BigDecimal LARGE_PRICE = new BigDecimal("7.50");
     private static final BigDecimal DIPPED_WAFFLE = new BigDecimal("1.00");
-
 
     private String flavor;
     private Size size;
@@ -52,6 +50,7 @@ public class IceCream implements OrderItem {
         }
         return "";
     }
+
     //HELPER BASE PRICE ONLY
     private BigDecimal getBasePrice() {
         switch (size) {
@@ -74,7 +73,7 @@ public class IceCream implements OrderItem {
         for (Topping topping : toppings) {
             price = price.add(topping.getPrice(size));
         }
-        if (isWaffleBowl()) {
+        if (waffleBowl) {
             price = price.add(DIPPED_WAFFLE);
         }
         return price;
@@ -82,8 +81,33 @@ public class IceCream implements OrderItem {
 
     @Override
     public String getDescription() {
+        StringBuilder description = new StringBuilder();
 
+        // BASE/FLAVOR
+        String name = size.getDisplayName() + " " + flavor + " Ice Cream " + "(" + getOzPerSize() + ")";
+        description.append(String.format("%-40s$%.2f%n", name, getBasePrice()));
+        // UPGRADE
+        if (waffleBowl) {
+            String upgradeName = "   Chocolate-dipped waffle bowl";
+            description.append(String.format("%-40s$%.2f%n", upgradeName, DIPPED_WAFFLE));
+        }
+        //TOPPING
+        for (Topping topping : toppings) {
+            String toppingName = "   + " + topping.getName();
 
-        return "";
+            if (topping.isExtra()) {
+                toppingName += " (additional)";
+            }
+
+            // 2. if premium, append with price
+            if (topping.isPremium()) {
+                description.append(String.format("%-40s$%.2f%n", toppingName, topping.getPrice(size)));
+            } else {
+                description.append(String.format("%s%n", toppingName));
+            }
+        }
+        String total = "   Item Total";
+        description.append(String.format("%-40s$%.2f%n", total, getPrice()));
+        return description.toString();
     }
 }
