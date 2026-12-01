@@ -1,12 +1,13 @@
 package org.example;
 
 public enum Size {
-    SMALL ("Small (4 OZ)"),
-    MEDIUM ("Medium (8 OZ)"),
-    LARGE ("Large (12 OZ)");
+    SMALL ("Small"),
+    MEDIUM ("Medium"),
+    LARGE ("Large");
 
     private final String displayName;
 
+    //displayed by both drink and icecream ! avoids repetition
     Size(String displayName) {
         this.displayName = displayName;
     }
