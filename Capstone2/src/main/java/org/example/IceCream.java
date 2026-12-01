@@ -40,30 +40,41 @@ public class IceCream implements OrderItem {
         return waffleBowl;
     }
 
-
-    @Override
-    public BigDecimal getPrice() {
-        BigDecimal price;
-
+    //HELPER OZ TEXT
+    private String getOzPerSize() {
         switch (size) {
             case SMALL:
-                price = SMALL_PRICE;
-                break;
+                return "4 oz";
             case MEDIUM:
-                price = MEDIUM_PRICE;
-                break;
+                return "8 oz";
             case LARGE:
-                price = LARGE_PRICE;
-                break;
-            default:
-                price = BigDecimal.ZERO;
+                return "12 oz";
         }
-        //TOPPING
-        for (Topping topping: toppings) {
-           price = price.add(topping.getPrice(size));
+        return "";
+    }
+    //HELPER BASE PRICE ONLY
+    private BigDecimal getBasePrice() {
+        switch (size) {
+            case SMALL:
+                return SMALL_PRICE;
+            case MEDIUM:
+                return MEDIUM_PRICE;
+            case LARGE:
+                return LARGE_PRICE;
         }
-        //UPGRADE ADD
-        if(isWaffleBowl()){
+        return BigDecimal.ZERO;
+    }
+
+    //BASE + TOPPING &/OR UPGRADE
+    @Override
+    public BigDecimal getPrice() {
+
+        BigDecimal price = getBasePrice();
+
+        for (Topping topping : toppings) {
+            price = price.add(topping.getPrice(size));
+        }
+        if (isWaffleBowl()) {
             price = price.add(DIPPED_WAFFLE);
         }
         return price;
@@ -71,6 +82,8 @@ public class IceCream implements OrderItem {
 
     @Override
     public String getDescription() {
+
+
         return "";
     }
 }
