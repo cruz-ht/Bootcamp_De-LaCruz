@@ -8,15 +8,13 @@ public enum ToppingOptions {
     REGULAR(false, "0.00", "0.00", "0.00", "0.00", "0.00", "0.00"),
     SAUCE(false, "0.00", "0.00", "0.00", "0.00", "0.00", "0.00");
 
-
     private final boolean premium;
     private final BigDecimal smallPrice;
     private final BigDecimal mediumPrice;
     private final BigDecimal largePrice;
-    private final BigDecimal smallExtra ;
+    private final BigDecimal smallExtra;
     private final BigDecimal mediumExtra;
     private final BigDecimal largeExtra;
-
 
     ToppingOptions(boolean premium, String small, String medium, String large, String smallExtra, String mediumExtra, String largeExtra) {
         this.premium = premium;
@@ -26,8 +24,6 @@ public enum ToppingOptions {
         this.smallExtra = new BigDecimal(smallExtra);
         this.mediumExtra = new BigDecimal(mediumExtra);
         this.largeExtra = new BigDecimal(largeExtra);
-
-
     }
 
     public boolean isPremium() {
@@ -47,19 +43,11 @@ public enum ToppingOptions {
                 }
                 return mediumPrice;
             case LARGE:
-                if(extra) {
+                if (extra) {
                     return largeExtra;
                 }
                 return largePrice;
         }
         return BigDecimal.ZERO;
     }
-
-
-
-
-
-
-
-
 }

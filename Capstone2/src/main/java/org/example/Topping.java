@@ -16,9 +16,11 @@ public class Topping {
     public String getName() {
         return name;
     }
+
     public ToppingOptions getCategory() {
         return category;
     }
+
     public boolean isExtra() {
         return extra;
     }
