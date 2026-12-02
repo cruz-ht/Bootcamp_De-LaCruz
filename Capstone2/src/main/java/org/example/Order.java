@@ -15,9 +15,11 @@ public class Order {
         this.orderTime = LocalDateTime.now();
         this.items = new ArrayList<>();
     }
+
     public LocalDateTime getOrderTime() {
         return orderTime;
     }
+
     public List<OrderItem> getItems() {
         return items;
     }
