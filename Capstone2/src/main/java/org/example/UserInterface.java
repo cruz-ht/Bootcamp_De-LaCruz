@@ -32,6 +32,7 @@ public class UserInterface {
             switch (option) {
                 case "1":
                     currentOrder = new Order();
+                    orderScreen();
                     break;
                 case "0":
                     System.out.println(PINK + "\n   Thank you for visiting SugarPlum! ୨୧" + RESET);
@@ -41,5 +42,68 @@ public class UserInterface {
             }
         }
     }
+
+    private void orderScreen() {
+        String option = "";
+        while (!option.equals("0")) {
+            System.out.println(PINK + BOLD + "\n\n       Y O U R  O R D E R" + RESET);
+            System.out.println(GOLD + " · · · · · · · · · · · · · · · ·" + RESET);
+
+            //current status message, what they have if not anyting
+            if (currentOrder.isEmpty()) {
+                System.out.println(SOFT + "No scoops yet! Pick something delicious below!" + RESET);
+            } else {
+                for (OrderItem item : currentOrder.getItems()) {
+                    System.out.println(item.getDescription());
+                }
+            }
+
+            System.out.println(PINK + "\n   1 ୨୧ " + RESET + " Add Ice Cream");
+            System.out.println(PINK + "   2 ୨୧ " + RESET + " Add Drink");
+            System.out.println(PINK + "   3 ୨୧ " + RESET + " Add Side");
+            System.out.println(PINK + "   4 ୨୧ " + RESET + " Checkout");
+            System.out.println(PINK + "   0 ୨୧ " + RESET + " Cancel Order\n");
+            System.out.print(SOFT + "   Choose an option: " + RESET);
+            option = scanner.nextLine().trim();
+
+            switch (option) {
+                case "1":
+                case "2":
+                case "3":
+                case "4":
+                    System.out.println(SOFT + "\n   Coming soon..." + RESET);
+                    break;
+                case "0":
+                    currentOrder = null;
+                    System.out.println(SOFT + "\n   Your order has been canceled." + RESET);
+                    break;
+                default:
+                    System.out.println(SOFT + "\n   That option isn't on our menu. Please try again!" + RESET);
+            }
+        }
+    }
+    //SIZE HELPER
+    private Size chooseSize() {
+        while (true) {
+            System.out.println(PINK + "\n   1 ୨୧ " + RESET + " Small");
+            System.out.println(PINK + "   2 ୨୧ " + RESET + " Medium");
+            System.out.println(PINK + "   3 ୨୧ " + RESET + " Large");
+            System.out.print(SOFT + "   Choose a size: " + RESET);
+            String choice = scanner.nextLine().trim();
+
+            switch (choice) {
+                case "1":
+                    return Size.SMALL;
+                case "2":
+                    return Size.MEDIUM;
+                case "3":
+                    return Size.LARGE;
+                default:
+                    System.out.println(SOFT + "   Please choose 1, 2 or 3." + RESET);
+            }
+        }
+    }
+
+
 
 }
