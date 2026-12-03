@@ -157,7 +157,7 @@ public class UserInterface {
         }
     }
 
-    //HELPER STEP BY STEP (pick one at a time, 0 when done)
+    //TOPPING HELPER (pick one at a time, 0 when done)
     private void chooseToppings(IceCreamBuilder builder, Size size, ToppingOptions category, String[] names) {
         while (true) {
             //SHOW THE LIST (prices only for premium)
@@ -188,16 +188,19 @@ public class UserInterface {
                 System.out.println(SOFT + "   Please enter a number from the list.\n" + RESET);
                 continue;
             }
-
-            //ADD IT (plus extra if they want)
+            //ADD IT (plus extra if asked for)
             String name = names[number - 1];
             builder.addTopping(new Topping(name, category, false));
+
             if (askYesNo("Would you like extra " + name + "?")) {
                 builder.addTopping(new Topping(name, category, true));
+                System.out.println(PINK + "   " + name + " + extra added ୨୧\n" + RESET);
+            } else {
+                System.out.println(PINK + "   " + name + " added ୨୧\n" + RESET);
             }
-            System.out.println(PINK + "   " + name + " added! ୨୧\n" + RESET);
         }
     }
+
 
     private void addDrink() {
         System.out.println(PINK + BOLD + "\n\n      A D D  A  D R I N K" + RESET);
@@ -252,7 +255,7 @@ public class UserInterface {
         builder.setFlavor(usersFlavor);
 
         //STEP2
-        System.out.println(GOLD + "\n        S T E P  0 2  ·  S I Z E" + RESET);
+        System.out.println(GOLD + "\n         S T E P  0 2  ·  S I Z E" + RESET);
         System.out.println(SOFT + "  A little treat or a little indulgence?" + RESET);
         var usersSize = chooseSize();
         if (usersSize == null) {
@@ -260,9 +263,21 @@ public class UserInterface {
         }
         builder.setSize(usersSize);
 
+        //STEP3
+        System.out.println(GOLD + "\n   S T E P  0 3  ·  M I X - I N S" + RESET);
+        System.out.println(SOFT + "  Mix a little joy into your scoop!\n" + RESET);
+        chooseToppings(builder, usersSize, ToppingOptions.MIX_INS, new String[]{
+                "Cookie Dough Bites", "Brownie Bites", "Peanut Butter Cups",
+                "Chocolate Truffle Pieces", "Crushed Oreo Pieces", "M&M's Pieces"});
 
+        //STEP4
+        System.out.println(GOLD + "\n   S T E P  0 4  ·  B A K E R Y  T O P P I N G S" + RESET);
+        System.out.println(SOFT + "       A little indulgence from our bakery.\n" + RESET);
+        chooseToppings(builder, usersSize, ToppingOptions.BAKERY, new String[]{
+                "Cinnamon Roll Pieces", "Cheesecake Bites", "Pie Crust Crumble", "Red Velvet Cake Pieces"});
+
+        //STEP 5
 
     }
-
 
 }
