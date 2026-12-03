@@ -68,6 +68,8 @@ public class UserInterface {
 
             switch (option) {
                 case "1":
+                    addIceCream();
+                    break;
                 case "2":
                     addDrink();
                     break;
@@ -111,6 +113,7 @@ public class UserInterface {
             }
         }
     }
+
     //FLAVOR HELPER
     private String chooseFlavor() {
         while (true) {
@@ -139,6 +142,62 @@ public class UserInterface {
         }
     }
 
+    //YES/NO HELPER
+    private boolean askYesNo(String question) {
+        while (true) {
+            System.out.print(SOFT + "   " + question + " (yes/no): " + RESET);
+            String answer = scanner.nextLine().trim().toLowerCase();
+
+            if (answer.equals("yes") || answer.equals("y")) {
+                return true;
+            } else if (answer.equals("no") || answer.equals("n")) {
+                return false;
+            }
+            System.out.println(SOFT + "   Please answer yes or no." + RESET);
+        }
+    }
+
+    //HELPER STEP BY STEP (pick one at a time, 0 when done)
+    private void chooseToppings(IceCreamBuilder builder, Size size, ToppingOptions category, String[] names) {
+        while (true) {
+            //SHOW THE LIST (prices only for premium)
+            for (int i = 0; i < names.length; i++) {
+                String price = "";
+                if (category.isPremium()) {
+                    price = String.format(" (+$%.2f)", category.getPrice(size, false));
+                }
+                System.out.println(PINK + "   " + (i + 1) + " ୨୧ " + RESET + " " + names[i] + price);
+            }
+            System.out.println(PINK + "   0 ୨୧ " + RESET + " Done");
+            System.out.print(SOFT + "   Choose one, or 0 when done: " + RESET);
+            String choice = scanner.nextLine().trim();
+
+            if (choice.equals("0")) {
+                return;
+            }
+
+            //CHECK IT'S ON THE LIST
+            int number;
+            try {
+                number = Integer.parseInt(choice);
+            } catch (NumberFormatException e) {
+                System.out.println(SOFT + "   Please enter a number from the list.\n" + RESET);
+                continue;
+            }
+            if (number < 1 || number > names.length) {
+                System.out.println(SOFT + "   Please enter a number from the list.\n" + RESET);
+                continue;
+            }
+
+            //ADD IT (plus extra if they want)
+            String name = names[number - 1];
+            builder.addTopping(new Topping(name, category, false));
+            if (askYesNo("Would you like extra " + name + "?")) {
+                builder.addTopping(new Topping(name, category, true));
+            }
+            System.out.println(PINK + "   " + name + " added! ୨୧\n" + RESET);
+        }
+    }
 
     private void addDrink() {
         System.out.println(PINK + BOLD + "\n\n      A D D  A  D R I N K" + RESET);
@@ -184,8 +243,8 @@ public class UserInterface {
         var builder = new IceCreamBuilder();
 
         //STEP1
-        System.out.println(GOLD + "\n   S T E P  0 1  ·  F L A V O R" + RESET);
-        System.out.println(SOFT + "   Choose your favorite ice cream flavor." + RESET);
+        System.out.println(GOLD + "\n      S T E P  0 1  ·  F L A V O R" + RESET);
+        System.out.println(SOFT + "          A TASTE OF SWEETNESS." + RESET);
         var usersFlavor = chooseFlavor();
         if (usersFlavor == null) {
             return;   //GO BACK: nothing added
@@ -193,13 +252,14 @@ public class UserInterface {
         builder.setFlavor(usersFlavor);
 
         //STEP2
-        System.out.println(GOLD + "\n   S T E P  0 2  ·  S I Z E" + RESET);
-        System.out.println(SOFT + "   How big is your sweet craving?" + RESET);
+        System.out.println(GOLD + "\n        S T E P  0 2  ·  S I Z E" + RESET);
+        System.out.println(SOFT + "  A little treat or a little indulgence?" + RESET);
         var usersSize = chooseSize();
         if (usersSize == null) {
             return;
         }
         builder.setSize(usersSize);
+
 
 
     }
