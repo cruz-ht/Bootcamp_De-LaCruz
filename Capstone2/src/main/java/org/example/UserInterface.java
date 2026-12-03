@@ -245,7 +245,7 @@ public class UserInterface {
         System.out.println(PINK + BOLD + "\n\n      B U I L D  Y O U R  S C O O P" + RESET);
         var builder = new IceCreamBuilder();
 
-        //STEP1
+
         System.out.println(GOLD + "\n      S T E P  0 1  ·  F L A V O R" + RESET);
         System.out.println(SOFT + "          A TASTE OF SWEETNESS." + RESET);
         var usersFlavor = chooseFlavor();
@@ -254,7 +254,7 @@ public class UserInterface {
         }
         builder.setFlavor(usersFlavor);
 
-        //STEP2
+
         System.out.println(GOLD + "\n         S T E P  0 2  ·  S I Z E" + RESET);
         System.out.println(SOFT + "  A little treat or a little indulgence?" + RESET);
         var usersSize = chooseSize();
@@ -263,21 +263,36 @@ public class UserInterface {
         }
         builder.setSize(usersSize);
 
-        //STEP3
-        System.out.println(GOLD + "\n   S T E P  0 3  ·  M I X - I N S" + RESET);
+        //OUR UPGRADE
+        System.out.println(GOLD + "\n               S T E P  0 3  ·  C U P  O R  B O W L" + RESET);
+        builder.setWaffleBowl(askYesNo("Upgrade to a chocolate-dipped waffle bowl for $1.00?"));
+
+
+        System.out.println(GOLD + "\n   S T E P  0 4  ·  M I X - I N S" + RESET);
         System.out.println(SOFT + "  Mix a little joy into your scoop!\n" + RESET);
         chooseToppings(builder, usersSize, ToppingOptions.MIX_INS, new String[]{
                 "Cookie Dough Bites", "Brownie Bites", "Peanut Butter Cups",
                 "Chocolate Truffle Pieces", "Crushed Oreo Pieces", "M&M's Pieces"});
 
-        //STEP4
-        System.out.println(GOLD + "\n   S T E P  0 4  ·  B A K E R Y  T O P P I N G S" + RESET);
+
+        System.out.println(GOLD + "\n   S T E P  0 5  ·  B A K E R Y  T O P P I N G S" + RESET);
         System.out.println(SOFT + "       A little indulgence from our bakery.\n" + RESET);
         chooseToppings(builder, usersSize, ToppingOptions.BAKERY, new String[]{
                 "Cinnamon Roll Pieces", "Cheesecake Bites", "Pie Crust Crumble", "Red Velvet Cake Pieces"});
 
-        //STEP 5
+
+        System.out.println(GOLD + "\n   S T E P  0 6  ·  T O P P I N G S" + RESET);
+        System.out.println(SOFT + "     Let's add the little extras.\n" + RESET);
+        chooseToppings(builder, usersSize, ToppingOptions.REGULAR, new String[]{
+                "Rainbow Sprinkles", "Mini Marshmallows", "Chopped Peanuts", "Banana Slices",
+                "Chocolate Sprinkles", "Maraschino Cherries", "Whipped Cream", "Chocolate Chips",
+                "Cinnamon Sugar", "Crushed Waffle Cone Pieces"});
+
+
+        System.out.println(GOLD + "\n   S T E P  0 7  ·  S W E E T  D R I Z Z L E S" + RESET);
+        System.out.println(SOFT + "       A drizzle makes everything sweeter.\n" + RESET);
+        chooseToppings(builder, usersSize, ToppingOptions.SAUCE, new String[]{
+                "Hot Fudge", "Caramel", "Strawberry", "Chocolate Syrup", "Butterscotch", "Marshmallow"});
 
     }
-
 }
