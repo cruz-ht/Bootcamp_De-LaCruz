@@ -46,10 +46,10 @@ public class UserInterface {
     private void orderScreen() {
         String option = "";
         while (!option.equals("0")) {
-            System.out.println(PINK + BOLD + "\n\n       Y O U R  O R D E R" + RESET);
-            System.out.println(GOLD + " · · · · · · · · · · · · · · · ·" + RESET);
+            System.out.println(PINK + BOLD + "\n\n             Y O U R  O R D E R" + RESET);
+            System.out.println(GOLD + "       · · · · · · · · · · · · · · · ·" + RESET);
 
-            //current status message, what they have if not anyting
+            //current status message, what they have if not anything
             if (currentOrder.isEmpty()) {
                 System.out.println(SOFT + "No scoops yet! Pick something delicious below!" + RESET);
             } else {
@@ -69,6 +69,8 @@ public class UserInterface {
             switch (option) {
                 case "1":
                 case "2":
+                    addDrink();
+                    break;
                 case "3":
                 case "4":
                     System.out.println(SOFT + "\n   Coming soon..." + RESET);
@@ -82,7 +84,8 @@ public class UserInterface {
             }
         }
     }
-    //SIZE HELPER
+
+    //SIZE HELPER FOR ITEMS
     private Size chooseSize() {
         while (true) {
             System.out.println(PINK + "\n   1 ୨୧ " + RESET + " Small");
@@ -104,6 +107,14 @@ public class UserInterface {
         }
     }
 
+    private void addDrink() {
+        System.out.println(PINK + BOLD + "\n\n      A D D  A  D R I N K" + RESET);
+        System.out.println(GOLD + "   S T E P  0 1  ·  S I Z E" + RESET);
 
+        var usersSize = chooseSize();
+        var usersDrink = new Drink(usersSize, "Water");
 
+        currentOrder.addItem(usersDrink);
+        System.out.println(PINK + "\n   Your refreshing sip has been added ୨୧" + RESET);
+    }
 }
