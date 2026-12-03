@@ -72,6 +72,8 @@ public class UserInterface {
                     addDrink();
                     break;
                 case "3":
+                    addSide();
+                    break;
                 case "4":
                     System.out.println(SOFT + "\n   Coming soon..." + RESET);
                     break;
@@ -91,6 +93,7 @@ public class UserInterface {
             System.out.println(PINK + "\n   1 ୨୧ " + RESET + " Small");
             System.out.println(PINK + "   2 ୨୧ " + RESET + " Medium");
             System.out.println(PINK + "   3 ୨୧ " + RESET + " Large");
+            System.out.println(PINK + "   0 ୨୧ " + RESET + " Go back");
             System.out.print(SOFT + "   Choose a size: " + RESET);
             String choice = scanner.nextLine().trim();
 
@@ -101,20 +104,50 @@ public class UserInterface {
                     return Size.MEDIUM;
                 case "3":
                     return Size.LARGE;
+                case "0":
+                    return null;
                 default:
-                    System.out.println(SOFT + "   Please choose 1, 2 or 3." + RESET);
+                    System.out.println(SOFT + "   Please choose 1, 2, 3 or 0." + RESET);
             }
         }
     }
 
     private void addDrink() {
         System.out.println(PINK + BOLD + "\n\n      A D D  A  D R I N K" + RESET);
-        System.out.println(GOLD + "   S T E P  0 1  ·  S I Z E" + RESET);
+        System.out.println(GOLD + "    C H O O S E  A  S I Z E" + RESET);
 
         var usersSize = chooseSize();
-        var usersDrink = new Drink(usersSize, "Water");
 
+        //GO BACK
+        if (usersSize == null) {
+            return;
+        }
+        var usersDrink = new Drink(usersSize, "Water");
         currentOrder.addItem(usersDrink);
         System.out.println(PINK + "\n   Your refreshing sip has been added ୨୧" + RESET);
+    }
+
+    private void addSide() {
+        System.out.println(PINK + BOLD + "\n\n        A D D  A  S I D E" + RESET);
+        System.out.println(GOLD + "  C H O O S E  Y O U R  S I D E" + RESET);
+
+        while (true) {
+            System.out.println(PINK + "\n   1 ୨୧ " + RESET + " Mini Soft Pretzel Bites ($2.50)");
+            System.out.println(PINK + "   0 ୨୧ " + RESET + " Go back\n");
+            System.out.print(SOFT + "   Choose a side: " + RESET);
+            String choice = scanner.nextLine().trim();
+
+            switch (choice) {
+                case "1":
+                    var usersSide = new Side("Mini Soft Pretzel Bites");
+                    currentOrder.addItem(usersSide);
+                    System.out.println(PINK + "\n   Warm pretzel bites added ୨୧" + RESET);
+                    return;
+                case "0":
+                    return;
+                default:
+                    System.out.println(SOFT + "   Please choose 1 or 0." + RESET);
+            }
+        }
     }
 }
