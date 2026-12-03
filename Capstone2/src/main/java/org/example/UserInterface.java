@@ -92,6 +92,7 @@ public class UserInterface {
         }
     }
 
+
     //SIZE HELPER FOR ITEMS
     private Size chooseSize() {
         while (true) {
@@ -105,6 +106,7 @@ public class UserInterface {
             switch (choice) {
                 case "1":
                     return Size.SMALL;
+
                 case "2":
                     return Size.MEDIUM;
                 case "3":
@@ -160,7 +162,7 @@ public class UserInterface {
         }
     }
 
-    //TOPPING HELPER (pick one at a time, 0 when done)
+    //TOPPING HELPER
     private void chooseToppings(IceCreamBuilder builder, Size size, ToppingOptions category, String[] names) {
         while (true) {
             //SHOW THE LIST (prices only for premium)
@@ -178,7 +180,6 @@ public class UserInterface {
             if (choice.equals("0")) {
                 return;
             }
-
             //CHECK IT'S ON THE LIST
             int number;
             try {
@@ -191,7 +192,6 @@ public class UserInterface {
                 System.out.println(SOFT + "   Please enter a number from the list.\n" + RESET);
                 continue;
             }
-            //ADD IT (plus extra if asked for)
             String name = names[number - 1];
             builder.addTopping(new Topping(name, category, false));
 
@@ -201,6 +201,24 @@ public class UserInterface {
             } else {
                 System.out.println(PINK + "   " + name + " added ୨୧\n" + RESET);
             }
+        }
+    }
+
+    //ANIMATION
+    private void scoopingAnimation() {
+        String[] steps = {"Scooping your order", "Adding the toppings", "Drizzling the sauce"};
+
+        try {
+            for (String step : steps) {
+                System.out.print(SOFT + "\n   " + step + RESET);
+                for (int i = 0; i < 3; i++) {
+                    Thread.sleep(400);
+                    System.out.print(PINK + " ." + RESET);
+                }
+            }
+            Thread.sleep(300);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
         }
     }
 
@@ -267,8 +285,8 @@ public class UserInterface {
         builder.setSize(usersSize);
 
         //OUR UPGRADE
-        System.out.println(GOLD + "\n\n               S T E P  0 3  ·  C U P  O R  B O W L" + RESET);
-        builder.setWaffleBowl(askYesNo("Upgrade to a chocolate-dipped waffle bowl for $1.00?"));
+        System.out.println(GOLD + "\n               S T E P  0 3  ·  C U P  O R  B O W L" + RESET);
+        builder.setWaffleBowl(askYesNo("Upgrade to a chocolate-dipped waffle bowl for $1.00?\n"));
 
         System.out.println(GOLD + "\n\n   S T E P  0 4  ·  M I X - I N S" + RESET);
         System.out.println(SOFT + "  Mix a little joy into your scoop!\n" + RESET);
@@ -304,15 +322,13 @@ public class UserInterface {
         System.out.println(PINK + "\n   Your scoop has been added to the order!" + RESET);
     }
 
-    //CHECKOUT
     private boolean checkout() {
         while (true) {
-            //EMPTY TRAY: back to the order screen
+
             if (currentOrder.isEmpty()) {
                 System.out.println(SOFT + "\n   Your tray is empty! Add an ice cream, water or side first." + RESET);
                 return false;
             }
-
             //SHOW THE FULL ORDER (refreshed after any removal)
             System.out.println(PINK + BOLD + "\n\n           C H E C K O U T" + RESET);
             System.out.println("\n" + currentOrder.getDetails());
@@ -326,12 +342,13 @@ public class UserInterface {
             switch (choice) {
                 case "1":
                     new ReceiptManager().saveReceipt(currentOrder);
+                    scoopingAnimation();
                     currentOrder = null;
-                    System.out.println(PINK + "\n   Thank you! Your sweet treat is on its way ୨୧" + RESET);
+                    System.out.println(PINK + "\n   Thank you! Your sweet treat is on its way" + RESET);
                     return true;
                 case "2":
                     removeItem();
-                    break;   //loop again: show the updated order
+                    break;
                 case "0":
                     currentOrder = null;
                     System.out.println(SOFT + "\n   Your order has been canceled." + RESET);
@@ -342,14 +359,13 @@ public class UserInterface {
         }
     }
 
-    //REMOVE from checkout
     private void removeItem() {
         var items = currentOrder.getItems();
 
         System.out.println(PINK + BOLD + "\n\n      R E M O V E  A N  I T E M" + RESET);
 
         while (true) {
-            //SHOW EACH ITEM WITH A NUMBER
+            //SHOW EACH ITEM WITH A NUM
             for (int i = 0; i < items.size(); i++) {
                 System.out.println(PINK + "\n   " + (i + 1) + " ୨୧ " + RESET);
                 System.out.print(items.get(i).getDescription().indent(3));
@@ -379,6 +395,5 @@ public class UserInterface {
             return;
         }
     }
-
 
 }
