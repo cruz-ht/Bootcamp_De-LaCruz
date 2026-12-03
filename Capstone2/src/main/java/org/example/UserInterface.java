@@ -111,6 +111,34 @@ public class UserInterface {
             }
         }
     }
+    //FLAVOR HELPER
+    private String chooseFlavor() {
+        while (true) {
+            System.out.println(PINK + "\n   1 ୨୧ " + RESET + " Vanilla Bean");
+            System.out.println(PINK + "   2 ୨୧ " + RESET + " Chocolate Fudge");
+            System.out.println(PINK + "   3 ୨୧ " + RESET + " Strawberry Swirl");
+            System.out.println(PINK + "   4 ୨୧ " + RESET + " Cinnamon Roll Swirl");
+            System.out.println(PINK + "   0 ୨୧ " + RESET + " Go back");
+            System.out.print(SOFT + "   Choose a flavor: " + RESET);
+            String choice = scanner.nextLine().trim();
+
+            switch (choice) {
+                case "1":
+                    return "Vanilla Bean";
+                case "2":
+                    return "Chocolate Fudge";
+                case "3":
+                    return "Strawberry Swirl";
+                case "4":
+                    return "Cinnamon Roll Swirl";
+                case "0":
+                    return null;
+                default:
+                    System.out.println(SOFT + "   Please choose 1, 2, 3, 4 or 0." + RESET);
+            }
+        }
+    }
+
 
     private void addDrink() {
         System.out.println(PINK + BOLD + "\n\n      A D D  A  D R I N K" + RESET);
@@ -150,4 +178,31 @@ public class UserInterface {
             }
         }
     }
+
+    private void addIceCream() {
+        System.out.println(PINK + BOLD + "\n\n      B U I L D  Y O U R  S C O O P" + RESET);
+        var builder = new IceCreamBuilder();
+
+        //STEP1
+        System.out.println(GOLD + "\n   S T E P  0 1  ·  F L A V O R" + RESET);
+        System.out.println(SOFT + "   Choose your favorite ice cream flavor." + RESET);
+        var usersFlavor = chooseFlavor();
+        if (usersFlavor == null) {
+            return;   //GO BACK: nothing added
+        }
+        builder.setFlavor(usersFlavor);
+
+        //STEP2
+        System.out.println(GOLD + "\n   S T E P  0 2  ·  S I Z E" + RESET);
+        System.out.println(SOFT + "   How big is your sweet craving?" + RESET);
+        var usersSize = chooseSize();
+        if (usersSize == null) {
+            return;
+        }
+        builder.setSize(usersSize);
+
+
+    }
+
+
 }
