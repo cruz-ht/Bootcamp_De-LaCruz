@@ -203,7 +203,7 @@ public class UserInterface {
 
 
     private void addDrink() {
-        System.out.println(PINK + BOLD + "\n\n      A D D  A  D R I N K" + RESET);
+        System.out.println(PINK + BOLD + "\n\n      A D D  A  W A T E R" + RESET);
         System.out.println(GOLD + "    C H O O S E  A  S I Z E" + RESET);
 
         var usersSize = chooseSize();
@@ -264,22 +264,19 @@ public class UserInterface {
         builder.setSize(usersSize);
 
         //OUR UPGRADE
-        System.out.println(GOLD + "\n               S T E P  0 3  ·  C U P  O R  B O W L" + RESET);
+        System.out.println(GOLD + "\n\n               S T E P  0 3  ·  C U P  O R  B O W L" + RESET);
         builder.setWaffleBowl(askYesNo("Upgrade to a chocolate-dipped waffle bowl for $1.00?"));
 
-
-        System.out.println(GOLD + "\n   S T E P  0 4  ·  M I X - I N S" + RESET);
+        System.out.println(GOLD + "\n\n   S T E P  0 4  ·  M I X - I N S" + RESET);
         System.out.println(SOFT + "  Mix a little joy into your scoop!\n" + RESET);
         chooseToppings(builder, usersSize, ToppingOptions.MIX_INS, new String[]{
                 "Cookie Dough Bites", "Brownie Bites", "Peanut Butter Cups",
                 "Chocolate Truffle Pieces", "Crushed Oreo Pieces", "M&M's Pieces"});
 
-
         System.out.println(GOLD + "\n   S T E P  0 5  ·  B A K E R Y  T O P P I N G S" + RESET);
         System.out.println(SOFT + "       A little indulgence from our bakery.\n" + RESET);
         chooseToppings(builder, usersSize, ToppingOptions.BAKERY, new String[]{
                 "Cinnamon Roll Pieces", "Cheesecake Bites", "Pie Crust Crumble", "Red Velvet Cake Pieces"});
-
 
         System.out.println(GOLD + "\n   S T E P  0 6  ·  T O P P I N G S" + RESET);
         System.out.println(SOFT + "     Let's add the little extras.\n" + RESET);
@@ -288,11 +285,19 @@ public class UserInterface {
                 "Chocolate Sprinkles", "Maraschino Cherries", "Whipped Cream", "Chocolate Chips",
                 "Cinnamon Sugar", "Crushed Waffle Cone Pieces"});
 
-
         System.out.println(GOLD + "\n   S T E P  0 7  ·  S W E E T  D R I Z Z L E S" + RESET);
         System.out.println(SOFT + "       A drizzle makes everything sweeter.\n" + RESET);
         chooseToppings(builder, usersSize, ToppingOptions.SAUCE, new String[]{
                 "Hot Fudge", "Caramel", "Strawberry", "Chocolate Syrup", "Butterscotch", "Marshmallow"});
 
+        System.out.println(GOLD + "\n   S T E P  0 8  ·  A C C O M P A N I M E N T S" + RESET);
+        System.out.println(SOFT + "  Our ice cream accompaniments are complimentary.\n" + RESET);
+        chooseToppings(builder, usersSize, ToppingOptions.REGULAR, new String[]{
+                "Wafer Cookie", "Mini Sugar Cone Triangle"});
+
+        //DONE build and add to the tray
+        var usersIceCream = builder.build();
+        currentOrder.addItem(usersIceCream);
+        System.out.println(PINK + "\n   Your scoop has been added to the order! ୨୧" + RESET);
     }
 }
