@@ -77,7 +77,9 @@ public class UserInterface {
                     addSide();
                     break;
                 case "4":
-                    System.out.println(SOFT + "\n   Coming soon..." + RESET);
+                    if (checkout()) {
+                        return;
+                    }
                     break;
                 case "0":
                     currentOrder = null;
@@ -298,6 +300,40 @@ public class UserInterface {
         //DONE build and add to the tray
         var usersIceCream = builder.build();
         currentOrder.addItem(usersIceCream);
-        System.out.println(PINK + "\n   Your scoop has been added to the order! ୨୧" + RESET);
+        System.out.println(PINK + "\n   Your scoop has been added to the order!" + RESET);
+    }
+
+    //CHECKOUT
+    private boolean checkout() {
+        //EMPTY TRAY: can't check out
+        if (currentOrder.isEmpty()) {
+            System.out.println(SOFT + "\n   Your tray is empty! Add an ice cream, water or side first." + RESET);
+            return false;
+        }
+        //SHOW ORDER
+        System.out.println(PINK + BOLD + "\n\n           C H E C K O U T" + RESET);
+        System.out.println("\n" + currentOrder.getDetails());
+
+        //CONFIRM OR CANCEL
+        while (true) {
+            System.out.println(PINK + "   1 ୨୧ " + RESET + " Confirm Order");
+            System.out.println(PINK + "   0 ୨୧ " + RESET + " Cancel Order\n");
+            System.out.print(SOFT + "   Choose an option: " + RESET);
+            String choice = scanner.nextLine().trim();
+
+            switch (choice) {
+                case "1":
+                    new ReceiptManager().saveReceipt(currentOrder);
+                    currentOrder = null;
+                    System.out.println(PINK + "\n   Thank you! Your sweet treat is on its way ୨୧" + RESET);
+                    return true;
+                case "0":
+                    currentOrder = null;
+                    System.out.println(SOFT + "\n   Your order has been canceled." + RESET);
+                    return true;
+                default:
+                    System.out.println(SOFT + "   Please choose 1 or 0.\n" + RESET);
+            }
+        }
     }
 }
