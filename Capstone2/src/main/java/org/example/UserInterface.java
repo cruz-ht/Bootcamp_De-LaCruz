@@ -1,5 +1,6 @@
 package org.example;
 
+import java.math.BigDecimal;
 import java.util.Scanner;
 
 public class UserInterface {
@@ -305,18 +306,19 @@ public class UserInterface {
 
     //CHECKOUT
     private boolean checkout() {
-        //EMPTY TRAY: can't check out
-        if (currentOrder.isEmpty()) {
-            System.out.println(SOFT + "\n   Your tray is empty! Add an ice cream, water or side first." + RESET);
-            return false;
-        }
-        //SHOW ORDER
-        System.out.println(PINK + BOLD + "\n\n           C H E C K O U T" + RESET);
-        System.out.println("\n" + currentOrder.getDetails());
-
-        //CONFIRM OR CANCEL
         while (true) {
+            //EMPTY TRAY: back to the order screen
+            if (currentOrder.isEmpty()) {
+                System.out.println(SOFT + "\n   Your tray is empty! Add an ice cream, water or side first." + RESET);
+                return false;
+            }
+
+            //SHOW THE FULL ORDER (refreshed after any removal)
+            System.out.println(PINK + BOLD + "\n\n           C H E C K O U T" + RESET);
+            System.out.println("\n" + currentOrder.getDetails());
+
             System.out.println(PINK + "   1 ୨୧ " + RESET + " Confirm Order");
+            System.out.println(PINK + "   2 ୨୧ " + RESET + " Remove an Item");
             System.out.println(PINK + "   0 ୨୧ " + RESET + " Cancel Order\n");
             System.out.print(SOFT + "   Choose an option: " + RESET);
             String choice = scanner.nextLine().trim();
@@ -327,13 +329,56 @@ public class UserInterface {
                     currentOrder = null;
                     System.out.println(PINK + "\n   Thank you! Your sweet treat is on its way ୨୧" + RESET);
                     return true;
+                case "2":
+                    removeItem();
+                    break;   //loop again: show the updated order
                 case "0":
                     currentOrder = null;
                     System.out.println(SOFT + "\n   Your order has been canceled." + RESET);
                     return true;
                 default:
-                    System.out.println(SOFT + "   Please choose 1 or 0.\n" + RESET);
+                    System.out.println(SOFT + "   Please choose 1, 2 or 0." + RESET);
             }
         }
     }
+
+    //REMOVE from checkout
+    private void removeItem() {
+        var items = currentOrder.getItems();
+
+        System.out.println(PINK + BOLD + "\n\n      R E M O V E  A N  I T E M" + RESET);
+
+        while (true) {
+            //SHOW EACH ITEM WITH A NUMBER
+            for (int i = 0; i < items.size(); i++) {
+                System.out.println(PINK + "\n   " + (i + 1) + " ୨୧ " + RESET);
+                System.out.print(items.get(i).getDescription().indent(3));
+            }
+            System.out.println(PINK + "\n   0 ୨୧ " + RESET + " Go back");
+            System.out.print(SOFT + "   Which item would you like to remove? " + RESET);
+            String choice = scanner.nextLine().trim();
+
+            if (choice.equals("0")) {
+                return;
+            }
+
+            int number;
+            try {
+                number = Integer.parseInt(choice);
+            } catch (NumberFormatException e) {
+                System.out.println(SOFT + "   Please enter a number from the list." + RESET);
+                continue;
+            }
+            if (number < 1 || number > items.size()) {
+                System.out.println(SOFT + "   Please enter a number from the list." + RESET);
+                continue;
+            }
+
+            currentOrder.removeItem(items.get(number - 1));
+            System.out.println(PINK + "\n   Item removed from your order ୨୧" + RESET);
+            return;
+        }
+    }
+
+
 }

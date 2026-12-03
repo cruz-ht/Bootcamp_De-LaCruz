@@ -29,6 +29,8 @@ public class Order {
         items.add(item);
     }
 
+    public void removeItem(OrderItem item) { items.remove(item);}
+
     //CHECKS IF TRAY HAS ANYTHING
     public boolean isEmpty() {
         return items.isEmpty();
