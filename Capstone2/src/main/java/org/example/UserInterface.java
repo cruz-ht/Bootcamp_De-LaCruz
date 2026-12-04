@@ -190,7 +190,6 @@ public class UserInterface {
             if (choice.equals("0")) {
                 return;
             }
-            //CHECK IT'S ON THE LIST
             int number;
             try {
                 number = Integer.parseInt(choice);
@@ -276,7 +275,6 @@ public class UserInterface {
         System.out.println(PINK + BOLD + "\n\n      B U I L D  Y O U R  S C O O P" + RESET);
         var builder = new IceCreamBuilder();
 
-
         System.out.println(GOLD + "\n      S T E P  0 1  ·  F L A V O R" + RESET);
         System.out.println(SOFT + "          A TASTE OF SWEETNESS." + RESET);
         var usersFlavor = chooseFlavor();
@@ -284,7 +282,6 @@ public class UserInterface {
             return;   //GO BACK: nothing added
         }
         builder.setFlavor(usersFlavor);
-
 
         System.out.println(GOLD + "\n         S T E P  0 2  ·  S I Z E" + RESET);
         System.out.println(SOFT + "  A little treat or a little indulgence?" + RESET);
@@ -405,5 +402,4 @@ public class UserInterface {
             return;
         }
     }
-
 }

@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1490" height="1466" viewBox="0 0 1490 1466">
+<defs><marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+<path d="M1 1 L9 5 L1 9" fill="none" stroke="#222" stroke-width="1.4"/></marker></defs>
+<style>
+.box { fill: #fff; stroke: #222; stroke-width: 1.5; }
+.div { stroke: #222; stroke-width: 1.5; }
+.ln { stroke: #222; stroke-width: 1.5; fill: none; }
+.dash { stroke: #222; stroke-width: 1.5; fill: none; stroke-dasharray: 7 5; }
+text { font-family: Arial, Helvetica, sans-serif; fill: #222; }
+.name { font-size: 15px; }
+.mem { font-size: 14px; fill: #444; }
+.stereo { font-size: 12px; fill: #555; }
+.note { font-size: 12px; fill: #666; font-style: italic; }
+</style>
+<rect width="1490" height="1466" fill="#fff"/>
+<rect class="box" x="40" y="60" width="200" height="72" rx="6"/>
+<text class="name" x="54" y="83">Main</text>
+<line class="div" x1="40" y1="96" x2="240" y2="96"/>
+<text class="mem" x="54" y="118">+main(args: String[])</text>
+<rect class="box" x="290" y="60" width="390" height="348" rx="6"/>
+<text class="name" x="304" y="83">UserInterface</text>
+<line class="div" x1="290" y1="96" x2="680" y2="96"/>
+<text class="mem" x="304" y="118">-currentOrder: Order</text>
+<text class="mem" x="304" y="138">-scanner: Scanner</text>
+<line class="div" x1="290" y1="152" x2="680" y2="152"/>
+<text class="mem" x="304" y="174">+display()</text>
+<text class="mem" x="304" y="194">-orderScreen()</text>
+<text class="mem" x="304" y="214">-addIceCream()</text>
+<text class="mem" x="304" y="234">-addDrink()</text>
+<text class="mem" x="304" y="254">-addSide()</text>
+<text class="mem" x="304" y="274">-checkout(): boolean</text>
+<text class="mem" x="304" y="294">-removeItem()</text>
+<text class="mem" x="304" y="314">-chooseFlavor(): String</text>
+<text class="mem" x="304" y="334">-chooseSize(): Size</text>
+<text class="mem" x="304" y="354">-chooseToppings(builder, size, category, names)</text>
+<text class="mem" x="304" y="374">-askYesNo(question: String): boolean</text>
+<text class="mem" x="304" y="394">-scoopingAnimation()</text>
+<rect class="box" x="730" y="60" width="320" height="328" rx="6"/>
+<text class="name" x="744" y="83">Order</text>
+<line class="div" x1="730" y1="96" x2="1050" y2="96"/>
+<text class="mem" x="744" y="118">-COMBO_DISCOUNT: BigDecimal</text>
+<text class="mem" x="744" y="138">-orderTime: LocalDateTime</text>
+<text class="mem" x="744" y="158">-items: List&lt;OrderItem&gt;</text>
+<line class="div" x1="730" y1="172" x2="1050" y2="172"/>
+<text class="mem" x="744" y="194">+getOrderTime(): LocalDateTime</text>
+<text class="mem" x="744" y="214">+getItems(): List&lt;OrderItem&gt;</text>
+<text class="mem" x="744" y="234">+addItem(item: OrderItem)</text>
+<text class="mem" x="744" y="254">+removeItem(item: OrderItem)</text>
+<text class="mem" x="744" y="274">+isEmpty(): boolean</text>
+<text class="mem" x="744" y="294">+getSubtotal(): BigDecimal</text>
+<text class="mem" x="744" y="314">+hasDecemberCombo(): boolean</text>
+<text class="mem" x="744" y="334">+getDiscount(): BigDecimal</text>
+<text class="mem" x="744" y="354">+getTotal(): BigDecimal</text>
+<text class="mem" x="744" y="374">+getDetails(): String</text>
+<rect class="box" x="1100" y="60" width="340" height="72" rx="6"/>
+<text class="name" x="1114" y="83">ReceiptManager</text>
+<line class="div" x1="1100" y1="96" x2="1440" y2="96"/>
+<text class="mem" x="1114" y="118">+saveReceipt(order: Order)</text>
+<text class="note" x="1100" y="182">saves receipts/yyyyMMdd-HHmmss.txt</text>
+<path class="ln" d="M240 118 H288" marker-end="url(#open)"/>
+<path class="ln" d="M680 118 H728" marker-end="url(#open)"/>
+<path class="ln" d="M560 60 V30 H1270 V58" marker-end="url(#open)"/>
+<rect class="box" x="40" y="470" width="300" height="248" rx="6"/>
+<text class="name" x="54" y="493">IceCreamBuilder</text>
+<line class="div" x1="40" y1="506" x2="340" y2="506"/>
+<text class="mem" x="54" y="528">-flavor: String</text>
+<text class="mem" x="54" y="548">-size: Size</text>
+<text class="mem" x="54" y="568">-toppings: List&lt;Topping&gt;</text>
+<text class="mem" x="54" y="588">-waffleBowl: boolean</text>
+<line class="div" x1="40" y1="602" x2="340" y2="602"/>
+<text class="mem" x="54" y="624">+setFlavor(flavor: String)</text>
+<text class="mem" x="54" y="644">+setSize(size: Size)</text>
+<text class="mem" x="54" y="664">+setWaffleBowl(choice: boolean)</text>
+<text class="mem" x="54" y="684">+addTopping(topping: Topping)</text>
+<text class="mem" x="54" y="704">+build(): IceCream</text>
+<rect class="box" x="740" y="470" width="300" height="130" rx="6"/>
+<text class="stereo" x="754" y="490">«interface»</text>
+<text class="name" x="754" y="510">OrderItem</text>
+<line class="div" x1="740" y1="520" x2="1040" y2="520"/>
+<line class="div" x1="740" y1="544" x2="1040" y2="544"/>
+<text class="mem" x="754" y="566">+getPrice(): BigDecimal</text>
+<text class="mem" x="754" y="586">+getDescription(): String</text>
+<rect class="box" x="1180" y="470" width="260" height="198" rx="6"/>
+<text class="stereo" x="1194" y="490">«enumeration»</text>
+<text class="name" x="1194" y="510">Size</text>
+<line class="div" x1="1180" y1="520" x2="1440" y2="520"/>
+<text class="mem" x="1194" y="542">SMALL</text>
+<text class="mem" x="1194" y="562">MEDIUM</text>
+<text class="mem" x="1194" y="582">LARGE</text>
+<line class="div" x1="1180" y1="596" x2="1440" y2="596"/>
+<text class="mem" x="1194" y="618">-displayName: String</text>
+<line class="div" x1="1180" y1="632" x2="1440" y2="632"/>
+<text class="mem" x="1194" y="654">+getDisplayName(): String</text>
+<text class="note" x="1180" y="688">used by IceCream, Drink, Topping</text>
+<path class="ln" d="M380 408 V438 H190 V468" marker-end="url(#open)"/>
+<polygon points="890,388 898,400 890,412 882,400" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<path class="ln" d="M890 412 V470"/>
+<text class="mem" x="900" y="462">*</text>
+<rect class="box" x="40" y="800" width="300" height="228" rx="6"/>
+<text class="name" x="54" y="823">Topping</text>
+<line class="div" x1="40" y1="836" x2="340" y2="836"/>
+<text class="mem" x="54" y="858">-name: String</text>
+<text class="mem" x="54" y="878">-category: ToppingOptions</text>
+<text class="mem" x="54" y="898">-extra: boolean</text>
+<line class="div" x1="40" y1="912" x2="340" y2="912"/>
+<text class="mem" x="54" y="934">+getName(): String</text>
+<text class="mem" x="54" y="954">+getCategory(): ToppingOptions</text>
+<text class="mem" x="54" y="974">+isExtra(): boolean</text>
+<text class="mem" x="54" y="994">+getPrice(size: Size): BigDecimal</text>
+<text class="mem" x="54" y="1014">+isPremium(): boolean</text>
+<rect class="box" x="400" y="800" width="320" height="308" rx="6"/>
+<text class="name" x="414" y="823">IceCream</text>
+<line class="div" x1="400" y1="836" x2="720" y2="836"/>
+<text class="mem" x="414" y="858">-flavor: String</text>
+<text class="mem" x="414" y="878">-size: Size</text>
+<text class="mem" x="414" y="898">-toppings: List&lt;Topping&gt;</text>
+<text class="mem" x="414" y="918">-waffleBowl: boolean</text>
+<line class="div" x1="400" y1="932" x2="720" y2="932"/>
+<text class="mem" x="414" y="954">+getFlavor(): String</text>
+<text class="mem" x="414" y="974">+getSize(): Size</text>
+<text class="mem" x="414" y="994">+getToppings(): List&lt;Topping&gt;</text>
+<text class="mem" x="414" y="1014">+isWaffleBowl(): boolean</text>
+<text class="mem" x="414" y="1034">-getBasePrice(): BigDecimal</text>
+<text class="mem" x="414" y="1054">-getOzPerSize(): String</text>
+<text class="mem" x="414" y="1074">+getPrice(): BigDecimal</text>
+<text class="mem" x="414" y="1094">+getDescription(): String</text>
+<rect class="box" x="770" y="800" width="290" height="208" rx="6"/>
+<text class="name" x="784" y="823">Drink</text>
+<line class="div" x1="770" y1="836" x2="1060" y2="836"/>
+<text class="mem" x="784" y="858">-size: Size</text>
+<text class="mem" x="784" y="878">-flavor: String</text>
+<line class="div" x1="770" y1="892" x2="1060" y2="892"/>
+<text class="mem" x="784" y="914">+getSize(): Size</text>
+<text class="mem" x="784" y="934">+getFlavor(): String</text>
+<text class="mem" x="784" y="954">-getBasePrice(): BigDecimal</text>
+<text class="mem" x="784" y="974">+getPrice(): BigDecimal</text>
+<text class="mem" x="784" y="994">+getDescription(): String</text>
+<rect class="box" x="1110" y="800" width="290" height="148" rx="6"/>
+<text class="name" x="1124" y="823">Side</text>
+<line class="div" x1="1110" y1="836" x2="1400" y2="836"/>
+<text class="mem" x="1124" y="858">-name: String</text>
+<line class="div" x1="1110" y1="872" x2="1400" y2="872"/>
+<text class="mem" x="1124" y="894">+getName(): String</text>
+<text class="mem" x="1124" y="914">+getPrice(): BigDecimal</text>
+<text class="mem" x="1124" y="934">+getDescription(): String</text>
+<polygon points="890,600 880,616 900,616" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<path class="dash" d="M890 616 V740"/>
+<path class="dash" d="M560 740 H1255"/>
+<path class="dash" d="M560 740 V800"/>
+<path class="dash" d="M915 740 V800"/>
+<path class="dash" d="M1255 740 V800"/>
+<path class="dash" d="M340 600 H460 V798" marker-end="url(#open)"/>
+<text class="note" x="352" y="592">builds</text>
+<polygon points="400,850 388,842 376,850 388,858" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<path class="ln" d="M376 850 H340"/>
+<text class="mem" x="346" y="842">*</text>
+<path class="ln" d="M190 1028 V1146" marker-end="url(#open)"/>
+<rect class="box" x="40" y="1148" width="420" height="278" rx="6"/>
+<text class="stereo" x="54" y="1168">«enumeration»</text>
+<text class="name" x="54" y="1188">ToppingOptions</text>
+<line class="div" x1="40" y1="1198" x2="460" y2="1198"/>
+<text class="mem" x="54" y="1220">MIX_INS</text>
+<text class="mem" x="54" y="1240">BAKERY</text>
+<text class="mem" x="54" y="1260">REGULAR</text>
+<text class="mem" x="54" y="1280">SAUCE</text>
+<line class="div" x1="40" y1="1294" x2="460" y2="1294"/>
+<text class="mem" x="54" y="1316">-premium: boolean</text>
+<text class="mem" x="54" y="1336">-smallPrice / mediumPrice / largePrice: BigDecimal</text>
+<text class="mem" x="54" y="1356">-smallExtra / mediumExtra / largeExtra: BigDecimal</text>
+<line class="div" x1="40" y1="1370" x2="460" y2="1370"/>
+<text class="mem" x="54" y="1392">+isPremium(): boolean</text>
+<text class="mem" x="54" y="1412">+getPrice(size: Size, extra: boolean): BigDecimal</text>
+<text class="note" x="500" y="1188">MIX_INS: premium, 0.75 / 1.00 / 1.25, extra 0.35 / 0.50 / 0.65</text>
+<text class="note" x="500" y="1208">BAKERY: premium, 1.00 / 1.25 / 1.50, extra 0.50 / 0.65 / 0.75</text>
+<text class="note" x="500" y="1228">REGULAR: included, extras free (also wafer cookie, mini cone)</text>
+<text class="note" x="500" y="1248">SAUCE: included, extras free</text>
+<text class="note" x="500" y="1288">December Combo: 1 IceCream + 1 Drink + 1 Side = $1.00 off (checked in Order)</text>
+</svg>
