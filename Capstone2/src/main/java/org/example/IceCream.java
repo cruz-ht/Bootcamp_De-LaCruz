@@ -85,11 +85,11 @@ public class IceCream implements OrderItem {
 
         // BASE/FLAVOR
         String name = size.getDisplayName() + " " + flavor + " Ice Cream " + "(" + getOzPerSize() + ")";
-        description.append(String.format("%-40s$%.2f%n", name, getBasePrice()));
+        description.append(String.format("%-45s$%.2f%n", name, getBasePrice()));
         // UPGRADE
         if (waffleBowl) {
             String upgradeName = "   Chocolate-dipped waffle bowl";
-            description.append(String.format("%-40s$%.2f%n", upgradeName, DIPPED_WAFFLE));
+            description.append(String.format("%-45s$%.2f%n", upgradeName, DIPPED_WAFFLE));
         }
         //TOPPING
         for (Topping topping : toppings) {
@@ -101,13 +101,11 @@ public class IceCream implements OrderItem {
 
             // 2. if premium, append with price
             if (topping.isPremium()) {
-                description.append(String.format("%-40s$%.2f%n", toppingName, topping.getPrice(size)));
+                description.append(String.format("%-45s$%.2f%n", toppingName, topping.getPrice(size)));
             } else {
                 description.append(String.format("%s%n", toppingName));
             }
         }
-        String total = "   Item Total";
-        description.append(String.format("%-40s$%.2f%n", total, getPrice()));
         return description.toString();
     }
 }

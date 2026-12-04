@@ -8,6 +8,8 @@ import java.util.List;
 
 public class Order {
 
+    private static final BigDecimal COMBO_DISCOUNT = new BigDecimal("1.50");
+
     private LocalDateTime orderTime;
     private List<OrderItem> items;
 
@@ -29,19 +31,52 @@ public class Order {
         items.add(item);
     }
 
-    public void removeItem(OrderItem item) { items.remove(item);}
+    public void removeItem(OrderItem item) {
+        items.remove(item);
+    }
 
     //CHECKS IF TRAY HAS ANYTHING
     public boolean isEmpty() {
         return items.isEmpty();
     }
 
-    public BigDecimal getTotal() {
+    public BigDecimal getSubtotal() {
         BigDecimal total = BigDecimal.ZERO;
         for (OrderItem item : items) {
             total = total.add(item.getPrice());
         }
         return total;
+    }
+
+    //DECEMBER COMBO(new addition)
+    public boolean hasDecemberCombo() {
+        boolean hasIceCream = false;
+        boolean hasDrink = false;
+        boolean hasSide = false;
+
+        for (OrderItem item : items) {
+            if (item instanceof IceCream) {
+                hasIceCream = true;
+            }
+            if (item instanceof Drink) {
+                hasDrink = true;
+            }
+            if (item instanceof Side) {
+                hasSide = true;
+            }
+        }
+        return hasIceCream && hasDrink && hasSide;
+    }
+
+    public BigDecimal getDiscount() {
+        if (hasDecemberCombo()) {
+            return COMBO_DISCOUNT;
+        }
+        return BigDecimal.ZERO;
+    }
+
+    public BigDecimal getTotal() {
+        return getSubtotal().subtract(getDiscount());
     }
 
     public String getDetails() {
@@ -60,8 +95,11 @@ public class Order {
         }
 
         details.append("------------------------------------------------\n");
+        details.append(String.format("%-40s$%.2f%n", "Subtotal", getSubtotal()));
+        if (hasDecemberCombo()) {
+            details.append(String.format("%-44s-$%.2f%n", "December Combo Discount", getDiscount()));
+        }
         details.append(String.format("%-40s$%.2f%n", "ORDER TOTAL", getTotal()));
-
         return details.toString();
     }
 }

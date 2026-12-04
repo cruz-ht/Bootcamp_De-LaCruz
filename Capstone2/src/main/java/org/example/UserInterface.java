@@ -36,7 +36,7 @@ public class UserInterface {
                     orderScreen();
                     break;
                 case "0":
-                    System.out.println(PINK + "\n   Thank you for visiting SugarPlum! ୨୧" + RESET);
+                    System.out.println(PINK + "\n   Thank you for visiting SugarPlum!" + RESET);
                     break;
                 default:
                     System.out.println(SOFT + "\n   That option isn't on our menu. Please try again!" + RESET);
@@ -50,6 +50,17 @@ public class UserInterface {
             System.out.println(PINK + BOLD + "\n\n             Y O U R  O R D E R" + RESET);
             System.out.println(GOLD + "       · · · · · · · · · · · · · · · ·" + RESET);
 
+
+            System.out.println(GOLD + "\n       ┈┈┈┈┈┈┈┈┈┈┈┈  ୨୧  ┈┈┈┈┈┈┈┈┈┈┈┈" + RESET);
+            System.out.println(SOFT + BOLD + "          D E C E M B E R  C O M B O" + RESET);
+            System.out.println(SOFT + "             scoop + water + side" + RESET);
+            System.out.println(PINK + "            = $1.00 off your order" + RESET);
+            if (currentOrder.hasDecemberCombo()) {
+                System.out.println(GOLD + "            ✓ combo unlocked! ୨୧" + RESET);
+            }
+            System.out.println(GOLD + "       ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈\n" + RESET);
+
+
             //current status message, what they have if not anything
             if (currentOrder.isEmpty()) {
                 System.out.println(SOFT + "No scoops yet! Pick something delicious below!" + RESET);
@@ -58,7 +69,6 @@ public class UserInterface {
                     System.out.println(item.getDescription());
                 }
             }
-
             System.out.println(PINK + "\n   1 ୨୧ " + RESET + " Add Ice Cream");
             System.out.println(PINK + "   2 ୨୧ " + RESET + " Add Drink");
             System.out.println(PINK + "   3 ୨୧ " + RESET + " Add Side");
@@ -206,7 +216,7 @@ public class UserInterface {
 
     //ANIMATION
     private void scoopingAnimation() {
-        String[] steps = {"Scooping your order", "Adding the toppings", "Drizzling the sauce"};
+        String[] steps = {"Scooping your order", "Gathering your sweet selections", "Adding a little Sugarplum magic"};
 
         try {
             for (String step : steps) {
