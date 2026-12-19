@@ -20,7 +20,7 @@ public class VehiclesService {
         return vehicles;
     }
 
-    public Optional<Vehicle> getVehiclesById(Long id){
+    public Optional<Vehicle> getVehicleById(Long id){
         var vehicle = vehicleRepository.findById(id);
 
         return vehicle;
@@ -50,11 +50,9 @@ public class VehiclesService {
             return null;
         }
 
-        //pull the vehicle out of the Optional,
-        //so JPA knows which row to update
+
         Vehicle vehicleToUpdate = updateVehicle.get();
 
-        //copy the new information onto the existing vehicle
         vehicleToUpdate.setVin(vehicle.getVin());
         vehicleToUpdate.setYear(vehicle.getYear());
         vehicleToUpdate.setMake(vehicle.getMake());
