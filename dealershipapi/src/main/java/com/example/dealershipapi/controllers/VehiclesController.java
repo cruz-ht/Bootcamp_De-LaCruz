@@ -8,19 +8,36 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/vehicles")
 public class VehiclesController {
 
-    //dependency injection: the controller uses the service
+    //dependency injection- the controller uses the service
     @Autowired
     private VehiclesService vehiclesService;
 
+
+    //example /api/vehicles?make=Ford&maxPrice=30000
     @GetMapping
-    public ResponseEntity<List<Vehicle>> getAllVehicles() {
-        List<Vehicle> vehicles = vehiclesService.getAllVehicles();
+    public ResponseEntity<List<Vehicle>> getVehicles(
+            @RequestParam(required = false) BigDecimal minPrice,
+            @RequestParam(required = false) BigDecimal maxPrice,
+            @RequestParam(required = false) String make,
+            @RequestParam(required = false) String model,
+            @RequestParam(required = false) Integer minYear,
+            @RequestParam(required = false) Integer maxYear,
+            @RequestParam(required = false) String color,
+            @RequestParam(required = false) Integer minMiles,
+            @RequestParam(required = false) Integer maxMiles,
+            @RequestParam(required = false) String type) {
+
+        List<Vehicle> vehicles = vehiclesService.searchVehicles(
+                minPrice, maxPrice, make, model, minYear, maxYear,
+                color, minMiles, maxMiles, type);
+
         return new ResponseEntity<>(vehicles, HttpStatus.OK);
     }
 
