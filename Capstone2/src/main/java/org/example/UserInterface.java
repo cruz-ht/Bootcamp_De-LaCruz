@@ -54,7 +54,7 @@ public class UserInterface {
             System.out.println(GOLD + "\n       ┈┈┈┈┈┈┈┈┈┈┈┈  ୨୧  ┈┈┈┈┈┈┈┈┈┈┈┈" + RESET);
             System.out.println(SOFT + BOLD + "          D E C E M B E R  C O M B O" + RESET);
             System.out.println(SOFT + "             scoop + water + side" + RESET);
-            System.out.println(PINK + "            = $1.00 off your order" + RESET);
+            System.out.println(PINK + "            = $1.50 off your order" + RESET);
             if (currentOrder.hasDecemberCombo()) {
                 System.out.println(GOLD + "            ✓ combo unlocked! ୨୧" + RESET);
             }

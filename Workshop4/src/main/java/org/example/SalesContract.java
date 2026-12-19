@@ -4,7 +4,6 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 
 public class SalesContract extends Contract {
-    //CONSTANTS for flat rate's, non changing values/fixed numbers
     private static final BigDecimal SALES_TAX_RATE = new BigDecimal("0.05");
     private static final BigDecimal RECORDING_FEE = new BigDecimal("100.00");
     private static final BigDecimal LOW_PROCESSING_FEE = new BigDecimal("295.00");
