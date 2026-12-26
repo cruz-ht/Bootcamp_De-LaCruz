@@ -34,11 +34,20 @@ public class CategoryService
 
     public Category update(int categoryId, Category category)
     {
-        return null;
+        var existingCategory = categoryRepository.findById(categoryId).orElse(null);
+
+        if(existingCategory == null) {
+            return null;
+        }
+
+        existingCategory.setName(category.getName());
+        existingCategory.setDescription(category.getDescription());
+
+        return categoryRepository.save(existingCategory);
     }
 
     public void delete(int categoryId)
     {
-        // delete category
+        categoryRepository.deleteById(categoryId);
     }
 }
