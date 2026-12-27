@@ -18,4 +18,29 @@ public class ProfileService
     {
         return profileRepository.save(profile);
     }
+
+    public Profile getByUserId(int userId) {
+        return profileRepository.findById(userId).orElse(null);
+    }
+
+    public Profile update(int userId, Profile profile) {
+
+        var existingProfile = profileRepository.findById(userId).orElse(null);
+
+        if(existingProfile == null) {
+            return null;
+        }
+
+        existingProfile.setFirstName(profile.getFirstName());
+        existingProfile.setLastName(profile.getLastName());
+        existingProfile.setPhone(profile.getPhone());
+        existingProfile.setEmail(profile.getEmail());
+        existingProfile.setAddress(profile.getAddress());
+        existingProfile.setCity(profile.getCity());
+        existingProfile.setState(profile.getState());
+        existingProfile.setZip(profile.getZip());
+
+        return profileRepository.save(existingProfile);
+    }
+
 }
