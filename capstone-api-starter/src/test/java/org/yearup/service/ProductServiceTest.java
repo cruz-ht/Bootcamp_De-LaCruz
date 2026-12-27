@@ -5,6 +5,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.jdbc.Sql;
+import org.yearup.models.Product;
+
+import java.math.BigDecimal;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -29,5 +32,22 @@ public class ProductServiceTest {
         //assert
         assertEquals(expectedAmount, noFilterResults.size(), "searching with no filters, all products should return");
     }
+
+    @Test
+    public void update_withNewStock_shouldSaveStock(){
+        // arrange
+        int productId = 1;
+        int expectedStock = 100;
+        var stockChange = new Product(0, "Smartphone", new BigDecimal("499.99"), 1, "A powerful smartphone.", "Black", 100, false, "smartphone.jpg");
+
+
+        // act
+        productService.update(productId, stockChange);
+        var updatedProduct = productService.getById(productId);
+
+        //assert
+        assertEquals(expectedStock, updatedProduct.getStock(), "stock should result in the updated amount after saved");
+    }
+
 
 }
